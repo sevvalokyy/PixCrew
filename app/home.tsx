@@ -76,9 +76,13 @@ export default function HomeScreen() {
           keyExtractor={(item) => item.id}
           ListEmptyComponent={<Text style={styles.empty}>Henüz grup yok. İlk grubunu oluştur.</Text>}
           renderItem={({ item }) => (
-            <View style={styles.groupCard}>
+            <Pressable
+              style={styles.groupCard}
+              onPress={() => router.push({ pathname: '/group/[id]', params: { id: item.id, name: item.name } })}
+            >
               <Text style={styles.groupName}>{item.name}</Text>
-            </View>
+              <Text style={styles.groupHint}>Fotoğrafları gör →</Text>
+            </Pressable>
           )}
         />
 
@@ -110,6 +114,7 @@ const styles = StyleSheet.create({
     borderRadius: 14, padding: 18, marginBottom: 10,
   },
   groupName: { fontFamily: 'Onest_500Medium', fontSize: 17, color: '#fff5ee' },
+  groupHint: { fontFamily: 'Onest_400Regular', fontSize: 13, color: '#b8a0c0', marginTop: 4 },
   signOut: { alignItems: 'center', paddingVertical: 20 },
   signOutText: { fontFamily: 'Onest_400Regular', color: '#fff5ee', fontSize: 14, opacity: 0.7 },
 });
